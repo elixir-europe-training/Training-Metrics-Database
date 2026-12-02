@@ -15,6 +15,19 @@ from django.core.exceptions import PermissionDenied
 from django.db.models import Count, Q
 from metrics.views.common import get_tabs, get_event_filter_query, dict_to_querydict
 from metrics.forms import MetricsFilterForm
+from metrics.showcase.scope import Scope
+from metrics.showcase.welcome import (
+    ALREADY_RECOMMENDED,
+    COLLEAGUES_TAUGHT,
+    EVENTS_MAP,
+    HERO_STATS,
+    NODE_COLLABORATIONS,
+    TOOL_USAGE,
+    TRAINING_LED_TO,
+    USE_ON_THEIR_OWN,
+    WHO_WE_TRAIN,
+)
+from metrics.showcase.widgets import page_scripts, render_widget
 from django.urls import reverse
 from django.shortcuts import render
 from django.shortcuts import get_object_or_404
@@ -223,13 +236,30 @@ def world_map_api(request):
     })
 
 
-def world_map_event_count(request):
+def overview(request):
+    scope = Scope()
+    widgets = {
+        name: render_widget(widget, scope, name.replace("_", "-"))
+        for name, widget in [
+            ("hero_stats", HERO_STATS),
+            ("tool_usage", TOOL_USAGE),
+            ("training_led_to", TRAINING_LED_TO),
+            ("colleagues_taught", COLLEAGUES_TAUGHT),
+            ("use_on_their_own", USE_ON_THEIR_OWN),
+            ("already_recommended", ALREADY_RECOMMENDED),
+            ("who_we_train", WHO_WE_TRAIN),
+            ("events_map", EVENTS_MAP),
+            ("node_collaborations", NODE_COLLABORATIONS),
+        ]
+    }
     return render(
         request,
-        "metrics/world-map.html",
+        "metrics/overview.html",
         context={
             "title": "Training Metrics Database",
             **get_tabs(request),
+            **widgets,
+            "widget_scripts": page_scripts(widgets.values()),
             "data_url": reverse("world-map-api")
         }
     )

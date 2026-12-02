@@ -1,0 +1,24 @@
+{% comment %}
+ChordDiagram: circos/chord diagram of Nodes organising courses together, with
+the number of co-organised courses. Text and diagram are side by side when the
+widget is wide enough (see widgets.css). The diagram itself is drawn by
+static/js/chord.js, which the page loads once (see ChordDiagram.scripts).
+{% endcomment %}
+{% if widget %}
+<div class="tmd-widget tmd-chord-container" id="{{ widget.id }}">
+    <div class="tmd-chord">
+        <div class="d-flex flex-column gap-3">
+            <div>{% include 'metrics/widgets/header.html' %}</div>
+            <div class="d-flex flex-column gap-1">
+                <span class="fs-2 fw-bold lh-1">{{ widget.count }}</span>
+                <span class="text-body-secondary">{{ widget.count_label }}</span>
+            </div>
+        </div>
+        <figure class="m-0 mx-auto w-100" style="max-width: 500px">
+            <div data-chord="{{ widget.data_id }}"
+                 role="img" aria-label="Chord diagram of courses organised together by ELIXIR Nodes"></div>
+        </figure>
+    </div>
+    {{ widget.data|json_script:widget.data_id }}
+</div>
+{% endif %}

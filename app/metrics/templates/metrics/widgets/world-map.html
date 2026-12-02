@@ -1,0 +1,12 @@
+{% comment %}
+WorldMap: world map coloured by a number per country. The map itself is drawn
+by static/js/world-map.js, which the page loads once (see WorldMap.scripts).
+{% endcomment %}
+{% load static %}
+{% if widget %}
+<div class="tmd-widget" id="{{ widget.id }}">
+    {% include 'metrics/widgets/header.html' %}
+    <div data-world-map="{{ widget.data_id }}" data-topojson-url="{% static 'vendor/data/' %}"></div>
+    {{ widget.data|json_script:widget.data_id }}
+</div>
+{% endif %}
